@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="J&T Express Philippines complaint intelligence: evidence-based business analytics dashboard with interactive filters, scenario planning, and methodology.">
+<meta name="theme-color" content="#142033">
+<title>Complaint Intelligence | J&T Express Philippines</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Dashboard navigation">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">J&amp;T</div>
+      <div>
+        <div class="brand-title">J&amp;T Express</div>
+        <div class="brand-sub">Complaint analytics</div>
+      </div>
+    </div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="navlist">
+      <a class="active" href="#overview"><span class="navico">▦</span>Overview</a>
+      <a href="#diagnostics"><span class="navico">◫</span>Diagnostics</a>
+      <a href="#scenario"><span class="navico">◈</span>Scenario planner</a>
+      <a href="#records"><span class="navico">☷</span>Complaint register</a>
+      <a href="#methodology"><span class="navico">ⓘ</span>Methodology</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-note">
+        <div class="cap">DATASET COVERAGE</div>
+        <strong id="sideTotal">617 <span style="font-size:12px;font-weight:650">records</span></strong>
+        <p>Compiled public review sample. Not a measure of J&amp;T's actual complaint rate.</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Business intelligence <span style="padding:0 9px;color:#b4becb">/</span> <strong>Service quality dashboard</strong></div>
+      <div class="top-right">
+        <span class="smallpill">EDUCATIONAL ANALYSIS</span>
+        <span class="top-date">As of 04 Nov 2026</span>
+      </div>
+    </header>
+
+    <div class="content" id="overview">
+      <div class="headrow">
+        <div>
+          <div class="eyebrow">CUSTOMER EXPERIENCE · PHILIPPINES</div>
+          <h1>Complaint Intelligence <span style="color:var(--brand)">.</span></h1>
+          <p class="intro">A unified decision-support view of 617 recorded J&amp;T Express complaints, July 2022 – November 2026.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn" id="shareLink" type="button">↗ Copy filtered URL</button>
+          <button class="btn btn-primary" id="exportCsv" type="button">↓ Export filtered CSV</button>
+        </div>
+      </div>
+
+      <div class="filterbox">
+        <div class="filtertop">
+          <h3>⚑ &nbsp; Explore the evidence</h3>
+          <span id="filterCount" aria-live="polite">617 of 617 records</span>
+        </div>
+        <div class="filters">
+          <div class="field"><label for="yearFilter">Year</label><select id="yearFilter"><option value="all">All years</option></select></div>
+          <div class="field"><label for="categoryFilter">Issue category</label><select id="categoryFilter"><option value="all">All categories</option></select></div>
+          <div class="field"><label for="sourceFilter">Review platform</label><select id="sourceFilter"><option value="all">All sources</option></select></div>
+          <div class="field"><label for="originalFilter">Original classification</label><select id="originalFilter"><option value="all">All original labels</option></select></div>
+          <button class="btn reset" id="resetFilters" type="button">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <div class="metric">
+          <div class="metric-top"><div class="metric-label">Recorded complaints</div><div class="metric-icon">▤</div></div>
+          <div class="metric-value" id="kTotal">617</div>
+          <div class="metric-sub" id="kTotalSub">Across 4 public review sites</div>
+        </div>
+        <div class="metric">
+          <div class="metric-top"><div class="metric-label">Delayed deliveries</div><div class="metric-icon">◷</div></div>
+          <div class="metric-value" id="kDelayed">267</div>
+          <div class="metric-sub" id="kDelayedSub">43.3% of selected records</div>
+        </div>
+        <div class="metric" data-metric="status">
+          <div class="metric-top"><div class="metric-label">Inaccurate statuses</div><div class="metric-icon">⚑</div></div>
+          <div class="metric-value" id="kStatus">36.5%</div>
+          <div class="metric-sub" id="kStatusSub">225 of 617 complaint records</div>
+        </div>
+        <div class="metric">
+          <div class="metric-top"><div class="metric-label">Wrong parcels</div><div class="metric-icon">▧</div></div>
+          <div class="metric-value" id="kWrong">53</div>
+          <div class="metric-sub" id="kWrongSub">8.6% of selected records</div>
+        </div>
+        <div class="metric">
+          <div class="metric-top"><div class="metric-label">Returned (RTS)</div><div class="metric-icon">↩</div></div>
+          <div class="metric-value" id="kReturned">40</div>
+          <div class="metric-sub" id="kReturnedSub">6.5% of selected records</div>
+        </div>
+        <div class="metric">
+          <div class="metric-top"><div class="metric-label">Lost or damaged</div><div class="metric-icon">◈</div></div>
+          <div class="metric-value" id="kLostDamaged">32</div>
+          <div class="metric-sub" id="kLostDamagedSub">26 lost · 6 damaged (5.2%)</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <section class="panel" aria-labelledby="issue-title">
+          <div class="panel-head">
+            <div><h2 id="issue-title">Where complaints concentrate</h2><div class="sub">Share by cleaned issue category · click any bar to filter</div></div>
+            <div class="tiny">CATEGORY MIX</div>
+          </div>
+          <div id="categoryBars" class="category-list"></div>
+          <div class="chart-note">Six standardized issue categories are tracked. <strong>Returned Parcels (40)</strong> is now separated from Wrong Parcel Delivered (53) and Delayed Deliveries (267) to distinguish unrequested RTS events from wrong-item disputes.</div>
+        </section>
+
+        <section class="panel" aria-labelledby="source-title">
+          <div class="panel-head">
+            <div><h2 id="source-title">Evidence by platform</h2><div class="sub">Review-source composition, not company channel mix</div></div>
+            <div class="tiny">SOURCES</div>
+          </div>
+          <div class="donut-area">
+            <div class="donut" id="sourceDonut" role="img" aria-label="Complaint records by review site">
+              <div class="donut-inner"><strong id="donutTotal">617</strong><span>records</span></div>
+            </div>
+            <div class="legend" id="sourceLegend"></div>
+          </div>
+          <div class="chart-note">Sources recorded in workbook: PhilTracking (583), Trustpilot (21), ComplaintsBoard (10), and Google Play (3). Direct URLs/anchors are preserved in the register below.</div>
+        </section>
+      </div>
+
+      <div class="grid2 equal">
+        <section class="panel" aria-labelledby="trend-title">
+          <div class="panel-head">
+            <div><h2 id="trend-title">Recorded complaints over time</h2><div class="sub">Hover or click a dot to see its month and total records</div></div>
+            <div class="chart-key"><span class="swatch" style="background:var(--brand)"></span>Entries per month</div>
+          </div>
+          <div class="trend-wrap" id="trendChart"></div>
+          <div class="chart-note">Time series of <strong>compiled records only</strong> (July 22, 2022 – November 4, 2026). All 617 entries use exact YYYY-MM-DD dates; uneven platform collection prevents company-wide trend claims.</div>
+        </section>
+
+        <section class="panel" aria-labelledby="year-title">
+          <div class="panel-head">
+            <div><h2 id="year-title">How issues vary by year</h2><div class="sub">Stacked counts for each observed calendar year</div></div>
+            <div class="tiny">ANNUAL MIX</div>
+          </div>
+          <div class="year-bars" id="yearMix"></div>
+          <div class="compact-legend" id="categoryLegend"></div>
+          <div class="chart-note">Counts are unadjusted for parcel volume, market growth, platform popularity, or partial-year observation in 2022 and 2026.</div>
+        </section>
+      </div>
+
+      <div class="section-line" id="diagnostics">
+        <div><h2>Diagnostic insights &amp; data quality</h2><p>Understand what drives the headline numbers and which data choices influence them.</p></div>
+        <div class="small-label">AUDITABLE ASSUMPTIONS</div>
+      </div>
+      <div class="auditcards">
+        <article class="auditcard">
+          <div class="audit-icon">◷</div>
+          <div class="audit-head">Priority issue concentration</div>
+          <p id="sensitivityText"><strong>492 of 617 (79.7%)</strong> selected complaints involve delivery delays (267) or inaccurate delivery statuses (225).</p>
+        </article>
+        <article class="auditcard">
+          <div class="audit-icon">⌁</div>
+          <div class="audit-head">6-Category schema &amp; RTS separation</div>
+          <p><strong>Returned Parcels (40)</strong> tracks parcels returned to sender/hub without delivery, while <strong>Wrong Parcel Delivered (53)</strong> isolates wrong or scam items received.</p>
+        </article>
+        <article class="auditcard">
+          <div class="audit-icon">▣</div>
+          <div class="audit-head">Data coverage check</div>
+          <p><strong>617</strong> numbered records, <strong>9</strong> columns, <strong>4</strong> review sites, <strong>6</strong> cleaned categories, and <strong>0</strong> approximate-date flags. No shipment volumes or resolution times are available.</p>
+        </article>
+      </div>
+
+      <div class="section-line" id="scenario">
+        <div><h2>Prescriptive · What-if intervention model</h2><p>Explore illustrative action scenarios using only observed category counts and explicit assumptions.</p></div>
+        <span class="datastamp">SCENARIO, NOT FORECAST</span>
+      </div>
+      <section class="panel">
+        <div class="model-layout">
+          <div>
+            <div class="field"><label for="modelCategory">Target issue</label><select class="select-model" id="modelCategory"></select></div>
+            <div class="control-label"><span>Intervention coverage (eligible cases)</span><b id="coverageText">70%</b></div>
+            <input aria-label="Intervention coverage" id="coverage" type="range" min="0" max="100" step="5" value="70">
+            <div class="control-label"><span>Reduction among cases reached</span><b id="reductionText">25%</b></div>
+            <input aria-label="Reduction among reached cases" id="reduction" type="range" min="0" max="100" step="5" value="25">
+            <div class="control-label"><span>Optional handling cost per avoided complaint (₱)</span></div>
+            <input class="select-model" id="handlingCost" type="number" min="0" step="1" placeholder="Enter your own cost assumption">
+            <div class="model-info">Model: observed targeted cases × coverage × assumed reduction. This is a <strong>transparent prescriptive scenario</strong>; no historical intervention outcomes exist to calibrate effectiveness.</div>
+          </div>
+          <div class="outcome">
+            <small>Modeled avoided cases within selected sample</small>
+            <strong id="avoided">46.7</strong>
+            <p id="scenarioDesc">Of 267 observed delayed deliveries cases in your filtered sample, assumed 70% coverage and 25% reduction yield 46.7 sample-equivalent avoided cases.</p>
+            <div class="mini-comparison">
+              <div class="line"><span>Observed</span><div class="track"><em id="beforeBar" style="width:100%"></em></div><b id="beforeNum">267</b></div>
+              <div class="line"><span>Scenario</span><div class="track"><em id="afterBar" style="width:82.5%"></em></div><b id="afterNum">220.3</b></div>
+            </div>
+            <p id="costValue" style="margin-top:17px;color:#d1deec"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-line">
+        <div><h2>Management action priorities</h2><p>Evidence-backed priorities with effects to be validated in an operational pilot.</p></div>
+      </div>
+      <div class="recs">
+        <article class="rec">
+          <span class="n">01 / STABILIZE</span>
+          <h3>Address hub &amp; transit bottlenecks</h3>
+          <p>Audit recurring transit delays across hubs, tighten SLA alerting on stalled tracking numbers, and improve proactive customer delay notifications.</p>
+          <div class="tag"><strong>Evidence:</strong> 267 delay entries (43.3% of 617). <strong>Impact:</strong> primary volume driver in the sample.</div>
+        </article>
+        <article class="rec">
+          <span class="n">02 / VERIFY</span>
+          <h3>Reduce tracking-status inaccuracies</h3>
+          <p>Audit delivered, failed, and rescheduled scans that customers dispute; enforce proof-of-attempt calls/photos before tagging unsuccessful delivery.</p>
+          <div class="tag"><strong>Evidence:</strong> 225 inaccurate-status entries (36.5% of 617). <strong>Impact:</strong> cuts false-status escalations.</div>
+        </article>
+        <article class="rec">
+          <span class="n">03 / PROTECT</span>
+          <h3>Tighten RTS &amp; parcel handoff controls</h3>
+          <p>Require recipient confirmation before triggering Return-to-Sender (RTS) and standardize waybill/parcel verification for wrong, lost, and damaged claims.</p>
+          <div class="tag"><strong>Evidence:</strong> 53 wrong-item, 40 RTS, 26 lost, and 6 damaged records (20.3% combined).</div>
+        </article>
+      </div>
+
+      <div class="section-line" id="records">
+        <div><h2>Complaint register</h2><p>Privacy-minimized records. Complaint narratives and personal names are excluded from the published view.</p></div>
+        <div class="small-label">NEWEST TO OLDEST</div>
+      </div>
+      <section class="panel">
+        <p class="small-label">Newest first. Record numbers follow date order across the full dataset and update when data changes.</p>
+        <div class="tabletoolbar">
+          <div class="tablecount" id="tableCount">Displaying anonymized complaint records</div>
+          <div class="register-controls">
+            <label class="page-size" for="pageSize">Rows per page
+              <select id="pageSize"><option value="10" selected>10</option><option value="50">50</option><option value="100">100</option><option value="all">All</option></select>
+            </label>
+            <input id="recordSearch" class="searchinput" type="search" aria-label="Search displayed records" placeholder="Search ID, category, date, source…">
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Record</th>
+                <th scope="col" aria-sort="descending">Date ↓</th>
+                <th scope="col">Cleaned issue</th>
+                <th scope="col">Original classification</th>
+                <th scope="col">Review source</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="pageStatus"></span>
+          <div class="pagebuttons">
+            <button id="prevPage" type="button">← Previous</button>
+            <button id="nextPage" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-line" id="methodology">
+        <div><h2>Methodology, limitations &amp; usage</h2><p>Documented for evaluation, reproducibility, and responsible interpretation of the 617-record dataset.</p></div>
+        <div class="small-label">RESEARCH TRANSPARENCY</div>
+      </div>
+      <section class="panel">
+        <div class="methods">
+          <div>
+            <h3>What this dashboard measures</h3>
+            <p>Dashboard source: <strong>JT_Express_Data.xlsx</strong>, sheet <strong>Complaints Log</strong>, containing <strong>617 cleaned records</strong> across nine fields. Only de-identified metadata (ID, exact date, cleaned category, original category, review platform, and source URL) is rendered in the browser; all KPIs, charts, and scenario calculations update dynamically.</p>
+            <ul>
+              <li><strong>Unit of analysis:</strong> One record equals one standardized public complaint entry; neither the underlying complaints nor company responses were independently audited.</li>
+              <li><strong>6-Category standardization:</strong> Maps <code>Delayed Deliveries</code> (267), <code>False Delivery Status</code> → <em>Inaccurate Delivery Statuses</em> (225), <code>Wrong Item Received</code> → <em>Wrong Parcel Delivered</em> (53), <code>Returned Parcels</code> (40), <code>Lost / Missing Parcels</code> → <em>Lost or Missing Parcels</em> (26), and <code>Damaged Parcel</code> → <em>Damaged Parcels</em> (6).</li>
+              <li><strong>Exact date normalization:</strong> All 617 entries carry verified <code>YYYY-MM-DD</code> dates from July 22, 2022 to November 4, 2026.</li>
+              <li><strong>Four review platforms:</strong> PhilTracking (583), Trustpilot (21), ComplaintsBoard (10), and Google Play (3).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>How managers should use it</h3>
+            <p>Use the top filters (Year, Issue category, Review platform, Original classification) or click any horizontal category bar to isolate specific segments. Click <strong>Reset</strong> to restore the full 617-record view, adjust the scenario sliders to model intervention assumptions, or export the filtered table as CSV.</p>
+            <p><strong>Key limitations:</strong> 617 records fall below a 1,000-row benchmark and reflect non-random online review sampling (heavily weighted toward PhilTracking). Total shipment volume, true defect rates, regional hub breakdowns, resolution times, and financial costs are not included in the source workbook, so findings cannot be generalized as company-wide failure rates.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">J&amp;T Express Philippines · Complaint Intelligence</div>
+    </div>
+  </main>
+</div>
+
+<script defer src="/js/data.js"></script>
+<script defer src="/js/app.js"></script>
+</body>
+</html>
